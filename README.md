@@ -216,17 +216,36 @@ Claude Code：
 claude mcp add ssh -- npx -y @bingzi-233/ssh-mcp --mcp
 ```
 
-本仓库也包含 Claude/Codex 插件清单：
+### Codex CLI 插件
+
+需要 Node.js 18+、`npx` 和支持 `codex plugin` 的 Codex CLI。在终端安装插件后，Codex 会自动启动 `ssh` MCP 服务并加载 `ssh-mcp` 技能，无需全局安装 `ssh-mcp` 或重复运行 `codex mcp add`。
 
 ```bash
-/plugin marketplace add BingZi-233/ssh-mcp
-/plugin install ssh-mcp@bingzi-plugins
-
 codex plugin marketplace add BingZi-233/ssh-mcp
 codex plugin add ssh-mcp@bingzi-plugins
+codex plugin list --marketplace bingzi-plugins
+codex mcp list
 ```
 
-Codex 插件目录位于 [`plugins/ssh-mcp`](plugins/ssh-mcp)，其中的 `.codex-plugin/plugin.json`、`.mcp.json` 和 `skills/` 与 Claude 插件配置共用同一套 npm MCP 服务。
+从本地源码安装时，在仓库根目录将第一条命令换成 `codex plugin marketplace add .`。插件市场入口在 [marketplace.json](.agents/plugins/marketplace.json)，启动参数在 [Codex 插件清单](plugins/ssh-mcp/.codex-plugin/plugin.json)。
+
+按[配置服务器](#配置服务器)准备好 `servers.json`。建议在启动 Codex 的终端中指定配置文件的绝对路径，方便跨项目使用。插件会传递 `SSH_MCP_CONFIG` 和已设置的 `SSH_AUTH_SOCK`。
+
+```powershell
+$env:SSH_MCP_CONFIG = (Resolve-Path .\servers.json).Path
+codex
+```
+
+Bash 或 Zsh 使用 `export SSH_MCP_CONFIG="$PWD/servers.json"` 后启动 `codex`。在新会话中通过 `/mcp` 检查 `ssh`，再输入“用 SSH MCP 的 `list_servers` 列出已配置的服务器”。这一步只读取本地配置，不连接远程主机。
+
+### Claude Code 插件
+
+在 Claude Code 会话中执行：
+
+```text
+/plugin marketplace add BingZi-233/ssh-mcp
+/plugin install ssh-mcp@bingzi-plugins
+```
 
 MCP 客户端启动前，请确保工作目录中存在 `servers.json`，或在客户端配置中设置 `SSH_MCP_CONFIG`。可用工具会从配置文件动态读取服务器列表。
 

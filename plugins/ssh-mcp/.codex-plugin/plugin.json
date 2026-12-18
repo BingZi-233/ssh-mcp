@@ -1,6 +1,6 @@
 {
   "name": "ssh-mcp",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "纯命令行 SSH/SFTP 工具：远程执行命令、批量操作、大文件传输（断点续传）、端口转发、文件管理。CLI + MCP 双模式。",
   "author": {
     "name": "BingZi-233"
@@ -17,7 +17,14 @@
     "file-transfer"
   ],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
+  "mcpServers": {
+    "ssh": {
+      "command": "npx",
+      "args": ["-y", "@bingzi-233/ssh-mcp", "--mcp"],
+      "env_vars": ["SSH_MCP_CONFIG", "SSH_AUTH_SOCK"],
+      "startup_timeout_sec": 60
+    }
+  },
   "interface": {
     "displayName": "SSH MCP",
     "shortDescription": "远程 SSH/SFTP 与 MCP",
@@ -28,6 +35,8 @@
       "Read",
       "Write"
     ],
-    "defaultPrompt": "Use SSH MCP to inspect or safely manage a configured remote server."
+    "defaultPrompt": [
+      "使用 SSH MCP 列出已配置的服务器，不建立 SSH 连接。"
+    ]
   }
 }

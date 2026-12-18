@@ -1,11 +1,13 @@
 ---
 name: ssh-mcp
-description: 通过 ssh-mcp CLI 在多台远程服务器上执行命令、传输文件。SSH 连接管理、SFTP 大文件断点续传。
+description: 使用 SSH MCP 工具或 ssh-mcp CLI 列出服务器、执行远程命令、管理 SSH 会话和通过 SFTP 传输文件。
 ---
 
-# ssh-mcp CLI
+# SSH MCP
 
-通过 `ssh-mcp` 命令行工具在远程服务器上执行 shell 命令、传输文件。
+在 Codex 中优先使用插件提供的 `ssh` MCP 工具，无需全局安装 `ssh-mcp`。先调用 `list_servers` 核对目标名称，目标不明确时请用户指定。不要读取或展示配置中的凭据。
+
+使用 `run_command` 执行命令，使用 `upload_file` 和 `download_file` 传输文件。会话和后台任务需在同一 MCP 服务进程中管理。仅在用户要求使用 CLI 或 MCP 不可用时参考下方命令。
 
 ## 前置条件
 
@@ -26,7 +28,7 @@ description: 通过 ssh-mcp CLI 在多台远程服务器上执行命令、传输
 }
 ```
 
-## 命令参考
+## CLI 命令参考
 
 ### 列出服务器
 
@@ -257,12 +259,4 @@ for s in prod-web prod-api prod-worker; do
   echo "=== $s ==="
   ssh-mcp run-command -s "$s" -c "systemctl status nginx"
 done
-```
-
-## Codex MCP 模式
-
-Codex 会从插件的 `.mcp.json` 自动启动 MCP stdio 服务；需要手动运行时可使用：
-
-```bash
-npx -y @bingzi-233/ssh-mcp --mcp
 ```
